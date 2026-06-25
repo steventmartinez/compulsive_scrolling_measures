@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Compulsive Scrolling Measures</title>
+
+    <!-- Load jspsych plugins-->
+    <script src="jspsych/dist/jspsych.js"></script>
+    <script src="jspsych/dist/plugin-instructions.js"></script>
+    <script src="jspsych/dist/plugin-html-button-response.js"></script>
+    <script src="jspsych/dist/plugin-html-keyboard-response.js"></script>
+    <script src="jspsych/dist/plugin-survey.js"></script>
+    <script src="jspsych/dist/plugin-survey-text.js"></script>
+    <script src="jspsych/dist/plugin-survey-likert.js"></script>
+    <script src="jspsych/dist/plugin-survey-multi-choice.js"></script>
+    <script src="jspsych/dist/plugin-survey-multi-select.js"></script>
+    <script src="jspsych/dist/plugin-html-slider-response.js"></script>
+    <script src="jspsych/dist/plugin-preload.js"></script>
+    <script src="jspsych/dist/plugin-survey-demo.js"></script>
+    <script src="jspsych/dist/plugin-browser-check.js"></script>
+    <script src="jspsych/dist/plugin-fullscreen.js"></script>
+    
+
+    <!-- Load task scripts -->
+    <script src="scripts/DES.js"></script>
+    <script src="scripts/wanting_liking.js"></script>
+    <script src="scripts/doomscrolling_scale.js"></script>
+    <script src="scripts/SAS.js"></script>
+    <script src="scripts/BSMAS.js"></script>
+    <script src="scripts/MAAS.js"></script>
+    <script src="scripts/TEPS.js"></script>
+
+    <!-- Load jspsych's default CSS styling script (which handles aesthetics) and the jspsychSurvey stlying script -->
+    <link href="jspsych/dist/jspsych.css" rel="stylesheet" type="text/css" />
+    <link href="jspsych/dist/survey.css" rel="stylesheet" type="text/css" />
+    
+  
+<style>
+      body {
+background-color: #FFFFFF;
+     } 
+.jspsych-display-element {
+color: black;
+}
+.instructions_line_height {
+line-height: 5em
+}
+.custom_padding {
+  padding-left: 3vw;
+  padding-right: 3vw
+}
+.jspsych-survey-multi-select-option {
+  font-size: 1.5vw;
+}
+.jspsych-survey-multi-choice-option {
+  font-size: 1.5vw;
+}
+</style>
+  </head>
+  <body></body>
+  <script>
+
+
+//------------------------------------//
+// Initialize jsPsych
+//------------------------------------//
+var jsPsych = initJsPsych({
+  on_finish: function() {
+    // Add interactions to the data variable
+    var interaction_data = jsPsych.data.getInteractionData();
+    jsPsych.data.get().addToLast({interactions: interaction_data.json()});
+    jsPsych.data.displayData()
+    }
+})
+
+
+//------------------------------------//
+// Initialize jsPsych Timeline
+//------------------------------------//
+var timeline = [];
+
+
+/*Full-screen!*/
+ timeline.push({
+     data: {
+         trial_id: "full_screen"
+     },
+     type: jsPsychFullscreen,
+     fullscreen_mode: true
+ });
+
+
+//------------------------------------//
+// Welcome
+//------------------------------------//
+var welcome = {
+    data: {
+        trial_id: "Welcome"
+    },
+    type: jsPsychInstructions,
+    pages: function(){
+    pageOne = "<p><div style ='font-size:2.3vw;'><b>Hi Karen here are all the compulsive scrolling measures in the following order!</b></div></p>" +
+        "<p><div style ='font-size:2.4vw;'><b>1)</b> Digital Engagement Scale</div></p>" + 
+        "<p><div style ='font-size:2.4vw;'><b>2)</b> Scrolling and Doomscrolling 'Wanting'/'Liking'</div></p>" + 
+        "<p><div style ='font-size:2.4vw;'><b>3)</b> Doomscrolling Scale</div></p>" + 
+        "<p><div style ='font-size:2.4vw;'><b>4)</b> Smartphone Addiction Scale (Short Version) </div></p>" +
+        "<p><div style ='font-size:2.4vw;'><b>5)</b> Bergen Social Media Addiction Scale</div></p>" +
+        "<p><div style ='font-size:2.4vw;'><b>6)</b> Mindful Attention Awareness Scale</div></p>" +
+        "<p><div style ='font-size:2.4vw;'><b>7)</b> Temporal Experience of Pleasure Scale</div></p>"
+    return [pageOne]
+    },
+    button_label_next: "Next",
+    show_clickable_nav: true,
+    css_classes: ['instructions_line_height'],
+    }
+
+
+timeline.push(welcome);
+
+
+//------------------------------------//
+// Concatenate timelines
+//------------------------------------//
+timeline = timeline.concat(DES_survey); // Digital Engagement Scale
+timeline = timeline.concat(wanting_liking_timeline); // Scrolling and Doomscrolling 'Wanting'/'Liking'
+timeline = timeline.concat(doomscrolling_scale_timeline); // Doomscrolling Scale
+timeline = timeline.concat(sas_timeline); // Smartphone Addiction Scale -- Short Version
+timeline = timeline.concat(bsmas_timeline); // Scrolling and Doomscrolling 'Wanting'/'Liking'
+timeline = timeline.concat(maas_timeline); // Scrolling and Doomscrolling 'Wanting'/'Liking'
+timeline = timeline.concat(teps_timeline); // Scrolling and Doomscrolling 'Wanting'/'Liking'
+
+
+//------------------------------------//
+// Run the experiment
+//------------------------------------//
+  jsPsych.run(timeline);
+
+  </script>
+</html>
